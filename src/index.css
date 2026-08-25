@@ -1,1 +1,88 @@
 @import "tailwindcss";
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-24px) rotate(8deg) scale(1.08);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(-6deg);
+  }
+}
+
+@keyframes sparkleGlow {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.85) rotate(0deg);
+    filter: drop-shadow(0 0 4px rgba(244, 63, 94, 0.4));
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.25) rotate(180deg);
+    filter: drop-shadow(0 0 16px rgba(236, 72, 153, 0.8));
+  }
+}
+
+@keyframes shimmerPulse {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes auraPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px -5px rgba(244, 63, 94, 0.3), 0 0 40px -10px rgba(236, 72, 153, 0.2);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 35px 5px rgba(244, 63, 94, 0.5), 0 0 60px 0px rgba(236, 72, 153, 0.35);
+    transform: scale(1.015);
+  }
+}
+
+@keyframes tapRipple {
+  0% {
+    transform: scale(0);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(3.5);
+    opacity: 0;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4.5s ease-in-out infinite;
+}
+
+.animate-sparkle-glow {
+  animation: sparkleGlow 3s ease-in-out infinite;
+}
+
+.animate-aura-pulse {
+  animation: auraPulse 4s ease-in-out infinite;
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, #ec4899 0%, #f43f5e 25%, #e11d48 50%, #d946ef 75%, #ec4899 100%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmerPulse 3.5s linear infinite;
+}

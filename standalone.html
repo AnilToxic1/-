@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💅✨ جشن ناخن‌های جدید یاسی جون</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <!-- Vazirmatn Persian Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Vazirmatn', sans-serif; }
+    
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+      50% { transform: translateY(-20px) rotate(6deg) scale(1.05); }
+    }
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(-5deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(244,63,94,0.4)); }
+      50% { transform: scale(1.08); filter: drop-shadow(0 0 20px rgba(236,72,153,0.8)); }
+    }
+    @keyframes rippleAnim {
+      0% { transform: scale(0); opacity: 1; }
+      100% { transform: scale(3.5); opacity: 0; }
+    }
+    @keyframes shimmerAnim {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .animate-float-slow { animation: floatSlow 5s ease-in-out infinite; }
+    .animate-float-gentle { animation: floatGentle 4s ease-in-out infinite; }
+    .animate-pulse-glow { animation: pulseGlow 2.5s ease-in-out infinite; }
+    .shimmer-text {
+      background: linear-gradient(90deg, #ec4899, #f43f5e, #d946ef, #ec4899);
+      background-size: 200% auto;
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: shimmerAnim 4s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-[#FFF0F5] text-[#5D1B3F] min-h-screen selection:bg-pink-300 selection:text-pink-900 overflow-x-hidden relative">
+
+  <!-- Floating Sparkles & Ambient Glows -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-pink-300/30 blur-3xl animate-float-slow"></div>
+    <div class="absolute top-1/2 -right-24 w-96 h-96 rounded-full bg-rose-300/25 blur-3xl animate-float-gentle"></div>
+    <div class="absolute top-12 right-12 text-3xl animate-float-slow select-none opacity-60">✨</div>
+    <div class="absolute top-1/3 left-10 text-3xl animate-float-gentle select-none opacity-60" style="animation-delay: 1s;">🌸</div>
+    <div class="absolute bottom-1/4 right-16 text-3xl animate-float-slow select-none opacity-60" style="animation-delay: 2s;">💅</div>
+    <div class="absolute bottom-12 left-16 text-3xl animate-float-gentle select-none opacity-60" style="animation-delay: 1.5s;">💖</div>
+    <div class="absolute top-2/3 right-1/4 text-2xl animate-float-slow select-none opacity-50" style="animation-delay: 2.5s;">💎</div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/75 backdrop-blur-md border-b border-pink-200 px-4 sm:px-8 py-3.5 transition-all shadow-xs">
+    <div class="max-w-4xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 bg-pink-500 rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg shadow-pink-300/50 animate-pulse-glow">
+          💅
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-black text-[#5D1B3F] flex items-center gap-2">
+            <span>NEW NAILS DAY</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-700 font-extrabold border border-pink-200">یاسی جون 🌸</span>
+          </h1>
+          <p class="text-[11px] text-pink-600 font-semibold hidden sm:block">جشن ناخن‌های جدید و خوشگل یاسی ✨</p>
+        </div>
+      </div>
+      <button onclick="triggerConfetti()" class="px-5 py-2.5 bg-gradient-to-r from-pink-500 via-rose-500 to-rose-600 hover:from-pink-600 hover:to-rose-700 text-white rounded-full font-bold text-xs sm:text-sm shadow-md shadow-pink-300/50 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer flex items-center gap-1.5">
+        <span>✨ مبارکهههههه</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-3xl mx-auto px-4 py-8 sm:py-12 space-y-8 sm:space-y-10 relative z-10">
+
+    <!-- Hero Celebration Card -->
+    <section class="bg-white rounded-[36px] sm:rounded-[44px] p-8 sm:p-12 shadow-xl shadow-pink-200/50 border-4 border-pink-100 text-center relative overflow-hidden transition-all hover:shadow-2xl hover:shadow-pink-200/70">
+      <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-pink-100/80 border-2 border-pink-200 text-pink-700 font-extrabold text-xs sm:text-sm mb-6 animate-pulse">
+        <span>🌸 کارت تبریک و ابراز ذوق برای ناخن‌های یاسی قشنگم 🌸</span>
+      </div>
+
+      <div class="text-7xl sm:text-8xl mb-4 select-none animate-bounce">💖</div>
+
+      <h2 class="text-3xl sm:text-5xl md:text-6xl font-black text-[#5D1B3F] leading-tight mb-4 tracking-tight">
+        یاسی چقدر خوشگل شده!<br />
+        <span class="shimmer-text">
+          وای ناخوناتو ببین 💅✨
+        </span>
+      </h2>
+
+      <p id="phrase-display" class="text-xl sm:text-2xl font-black text-rose-600 mb-4 min-h-[36px] transition-all duration-300">
+        وای یاسی چقدر بهت میاددددد! 😍
+      </p>
+
+      <p class="text-base sm:text-lg text-pink-800/80 font-medium max-w-lg mx-auto mb-8 leading-relaxed">
+        یاسی قشنگم، ببین این رنگ و مدل چقدر به دستات میاد! واقعاً سلیقه‌ت حرف نداره و از اینجا برات کلی ذوق کردم ✨
+      </p>
+
+      <button onclick="triggerConfetti()" class="px-8 sm:px-12 py-4 sm:py-5 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-rose-600 text-white font-black text-lg sm:text-xl shadow-xl shadow-rose-300/70 hover:shadow-rose-400/90 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer flex items-center justify-center gap-3 mx-auto">
+        <span>منفجر کردن ذوق و شادباش برای یاسی! 🥳🎉</span>
+      </button>
+
+      <!-- Interactive Badges -->
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mt-8">
+        <span class="px-4 py-1.5 rounded-full bg-pink-50 border-2 border-pink-200 text-xs font-bold text-pink-800 hover:scale-105 transition-transform">✨ سلیقه ۲۰ از ۲۰ یاسی</span>
+        <span class="px-4 py-1.5 rounded-full bg-purple-50 border-2 border-purple-200 text-xs font-bold text-purple-800 hover:scale-105 transition-transform">👑 دست‌های پرنسسی یاسی</span>
+        <span class="px-4 py-1.5 rounded-full bg-rose-50 border-2 border-rose-200 text-xs font-bold text-rose-800 hover:scale-105 transition-transform">🧿 چشم نخوری یاسی جون</span>
+      </div>
+    </section>
+
+    <!-- Excitement Meter Section -->
+    <section class="bg-white rounded-[32px] sm:rounded-[40px] p-6 sm:p-10 border-4 border-pink-100 shadow-xl shadow-pink-200/40 relative">
+      <div class="flex justify-between items-center mb-6">
+        <div>
+          <h3 class="text-xl sm:text-2xl font-black text-[#5D1B3F] flex items-center gap-2">
+            <span>درجه ذوق و خوشحالی من برای ناخونای یاسی</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-700 font-bold border border-pink-200">LIVE ⚡</span>
+          </h3>
+          <p class="text-sm text-pink-700/80 font-medium">هرچی بیشتر کلیک کنی، ذوقم بیشتر فوران می‌کنه!</p>
+        </div>
+        <div class="text-left">
+          <div id="meter-percent" class="text-3xl sm:text-4xl font-black text-rose-600 tabular-nums">۱۰۰٪</div>
+        </div>
+      </div>
+
+      <div class="w-full h-6 bg-pink-100 rounded-full p-1 mb-6 border border-pink-200 overflow-hidden relative">
+        <div id="meter-bar" class="h-full rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-600 transition-all duration-300 shadow-sm" style="width: 10%;"></div>
+      </div>
+
+      <div id="meter-card" class="bg-purple-100 rounded-[28px] p-6 border-2 border-purple-200 mb-6 flex items-center gap-4 transition-all duration-300">
+        <div id="meter-emoji" class="text-4xl sm:text-5xl animate-pulse">😍💅</div>
+        <div>
+          <h4 id="meter-title" class="text-lg font-black text-[#5D1B3F]">خیلی برات ذوق دارم یاسی!</h4>
+          <p id="meter-subtext" class="text-sm text-purple-900/80 font-semibold">وااای یاسی مبارکههه چقدر تمیز و شیک شده!</p>
+        </div>
+      </div>
+
+      <div class="text-center relative">
+        <button id="boost-btn" onclick="boostExcitement(event)" class="px-10 py-4 sm:py-5 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-rose-600 text-white font-black text-lg shadow-lg shadow-pink-300/60 hover:shadow-pink-400/80 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer">
+          🔥 ذوقم رو بیشتر کن (+۵۰٪)
+        </button>
+      </div>
+    </section>
+
+    <!-- ASMR Nail Tapper -->
+    <section class="bg-white rounded-[32px] sm:rounded-[40px] p-6 sm:p-10 border-4 border-pink-100 shadow-xl shadow-pink-200/40">
+      <div class="flex justify-between items-center mb-6">
+        <div>
+          <h3 class="text-xl sm:text-2xl font-black text-[#5D1B3F]">شبیه‌ساز تق‌تق ناخن روی صفحه (ASMR)</h3>
+          <p class="text-sm text-pink-700/80 font-medium">روی کادر زیر تپ کن تا صدای تق‌تق ناخن‌های نو رو بشنوی!</p>
+        </div>
+        <div class="bg-pink-100 text-pink-800 px-4 py-2 rounded-full text-xs font-black border border-pink-200">
+          تعداد تپ: <span id="tap-count">۰</span> بار
+        </div>
+      </div>
+
+      <div id="tap-surface" onclick="tapNail(event)" class="relative h-64 w-full rounded-[28px] bg-gradient-to-br from-rose-950 via-purple-950 to-slate-950 border-4 border-pink-200 cursor-pointer flex flex-col items-center justify-center select-none active:scale-[0.99] transition-transform overflow-hidden shadow-inner">
+        <div class="absolute inset-0 bg-[radial-gradient(#ffffff20_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div>
+        <div class="relative z-10 text-center px-4 pointer-events-none">
+          <div class="text-5xl mb-2 animate-bounce">💅✨</div>
+          <div class="text-white font-black text-xl mb-1">اینجا ضربه بزن (Tap Tap)!</div>
+          <p class="text-pink-200 text-xs font-bold">صدای آرامش‌بخش برخورد ناخن با صفحه شیشه‌ای</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compliments Box -->
+    <section class="bg-white rounded-[32px] sm:rounded-[40px] p-6 sm:p-10 border-4 border-pink-100 shadow-xl shadow-pink-200/40">
+      <div class="mb-6">
+        <h3 class="text-xl sm:text-2xl font-black text-[#5D1B3F]">تعریف‌ها و ذوق‌های مخصوص ناخن یاسی</h3>
+        <p class="text-sm text-pink-700/80 font-medium">جملاتی که لایق دست‌های قشنگ و سلیقه بی‌نظیر یاسی جونه 💖</p>
+      </div>
+
+      <div id="compliment-card" class="bg-rose-100 rounded-[28px] p-6 sm:p-8 border-2 border-rose-200 mb-6 text-center transition-all duration-300">
+        <div id="compliment-emoji" class="text-4xl mb-3">💅✨</div>
+        <h4 id="compliment-title" class="text-lg font-black text-[#5D1B3F] mb-2">دست‌های پرنسسی یاسی</h4>
+        <p id="compliment-text" class="text-base text-rose-950/90 font-bold leading-relaxed">
+          «یاسی جونم، دستات رسماً شبیه دستای پرنسس‌های دیزنی شده! چقدر این مدل و فرم به دستای قشنگت میاد اخه؟»
+        </p>
+      </div>
+
+      <div class="text-center">
+        <button onclick="nextCompliment()" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-rose-600 text-white font-black shadow-lg shadow-pink-300/50 hover:shadow-pink-400/70 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer">
+          یه تعریف دیگه برای یاسی بگو! ✨
+        </button>
+      </div>
+    </section>
+
+    <!-- Note Card -->
+    <section class="bg-white rounded-[32px] sm:rounded-[40px] p-6 sm:p-10 border-4 border-pink-100 shadow-xl shadow-pink-200/40">
+      <div class="bg-gradient-to-b from-pink-100/60 via-white to-pink-100/40 rounded-[28px] p-6 sm:p-8 border-2 border-pink-200 shadow-inner">
+        <div class="flex justify-between items-center mb-4 border-b-2 border-pink-100 pb-3">
+          <h4 class="text-lg font-black text-[#5D1B3F]">
+            تقدیم به: <span class="text-pink-600 underline decoration-pink-400">یاسی قشنگم 🌸💖</span>
+          </h4>
+          <span class="text-xs text-pink-400 font-bold">امروز، روز جشن ناخن یاسی</span>
+        </div>
+        <p class="text-[#5D1B3F] text-base leading-loose font-bold">
+          یاسی عزیزم، این صفحه رو مخصوص خودت ساختم تا بدونی چقدر وقتی خوشحالی و به خودت می‌رسی، دنیا قشنگ‌تر می‌شه! ناخون‌های جدیدت فوق‌العاده خوشگل و جذاب شدن و بی‌صبرانه منتظرم از نزدیک ببینمشون و با دستات پز بدیم! مبارکت باشه یاسی جونم ✨💅🌸
+        </p>
+        <div class="mt-6 pt-4 border-t-2 border-pink-100 flex justify-between items-center">
+          <span class="text-xs font-bold text-pink-500">با تمام عشق و ذوق ✨</span>
+          <span class="text-sm font-black text-rose-600">از طرف کسی که عاشق دیدن ذوقته 💖</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center pt-8 pb-12 border-t-2 border-pink-200/80">
+      <div class="text-pink-700 font-black text-sm mb-2">
+        DESIGNED WITH LOVE FOR YASI’S GORGEOUS NAILS 💖
+      </div>
+      <p class="text-xs text-pink-500/80 font-bold">
+        مبارکت باشه یاسی قشنگم! همیشه بدرخشی ✨💅🌸
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- JavaScript Interaction & Sound Engine -->
+  <script>
+    let audioCtx = null;
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function playClick() {
+      initAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(850 + Math.random() * 400, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.05);
+    }
+
+    function playTing() {
+      initAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(1300, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.35);
+    }
+
+    function triggerConfetti() {
+      playTing();
+      confetti({
+        particleCount: 90,
+        spread: 75,
+        origin: { y: 0.6 },
+        colors: ['#f43f5e', '#ec4899', '#d946ef', '#f59e0b', '#ffffff']
+      });
+    }
+
+    // Rotating Phrases
+    const phrases = [
+      'وای یاسی چقدر بهت میاددددد! 😍',
+      'مبارکه یاسی قشنگم! 💅✨',
+      'ببین یاسی چقدر ناخوناش خفن شده! 🌸',
+      'دستات ماه شده بود یاسی جون، ماه‌تر شد! 🌙',
+      'یاسی ذوق مرگم کردی با این سلیقه‌ت! 💖'
+    ];
+    let phraseIdx = 0;
+    setInterval(() => {
+      phraseIdx = (phraseIdx + 1) % phrases.length;
+      const el = document.getElementById('phrase-display');
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(5px)';
+      setTimeout(() => {
+        el.innerText = phrases[phraseIdx];
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      }, 200);
+    }, 3000);
+
+    // Excitement Meter Logic
+    let excitement = 100;
+    const levels = [
+      { threshold: 100, label: 'خیلی برات ذوق دارم یاسی!', sub: 'وااای یاسی مبارکههه چقدر تمیز و شیک شده!', emoji: '😍💅' },
+      { threshold: 500, label: 'دستات پرنسسی شده یاسی جون!', sub: 'اصلاً یاسی نباید با این دستا کار کنه، فقط باید بشینی نگاشون کنی!', emoji: '👑✨' },
+      { threshold: 1500, label: 'ذوق در حد انفجار برای یاسی!', sub: 'الان باید کل دنیا استوری دستای خوشگل یاسی رو ببینن!', emoji: '🔥💖' },
+      { threshold: 5000, label: 'بهترین ناخن سال متعلق به یاسی!', sub: 'ناخن‌کار یاسی باید به عنوان استاد هنر توی موزه معرفی بشه!', emoji: '🏆🌸' },
+      { threshold: 10000, label: 'بی‌نهایت ذوق و افتخار برای یاسی! 🪐✨', sub: 'زیباترین دست‌های کل کهکشان راه شیری رسماً متعلق به یاسی قشنگمه!', emoji: '🌌💖💅' }
+    ];
+
+    function boostExcitement(e) {
+      excitement += 50;
+      playTing();
+      triggerConfetti();
+
+      // Floating heart on click
+      const heart = document.createElement('div');
+      heart.innerText = '💖';
+      heart.style.position = 'absolute';
+      heart.style.left = (e.clientX || window.innerWidth/2) + 'px';
+      heart.style.top = (e.clientY || window.innerHeight/2) + 'px';
+      heart.style.fontSize = '24px';
+      heart.style.pointerEvents = 'none';
+      heart.style.transition = 'all 0.8s ease-out';
+      heart.style.zIndex = '9999';
+      document.body.appendChild(heart);
+      setTimeout(() => {
+        heart.style.transform = 'translateY(-60px) scale(1.5)';
+        heart.style.opacity = '0';
+      }, 20);
+      setTimeout(() => heart.remove(), 900);
+
+      document.getElementById('meter-percent').innerText = excitement.toLocaleString('fa-IR') + '٪';
+      const pct = Math.min(100, (excitement / 2000) * 100);
+      document.getElementById('meter-bar').style.width = pct + '%';
+
+      for (let i = levels.length - 1; i >= 0; i--) {
+        if (excitement >= levels[i].threshold) {
+          document.getElementById('meter-emoji').innerText = levels[i].emoji;
+          document.getElementById('meter-title').innerText = levels[i].label;
+          document.getElementById('meter-subtext').innerText = levels[i].sub;
+          break;
+        }
+      }
+    }
+
+    // Compliments Bank
+    const compliments = [
+      { emoji: '💅✨', title: 'دست‌های پرنسسی یاسی', text: 'یاسی جونم، دستات رسماً شبیه دستای پرنسس‌های دیزنی شده! چقدر این مدل و فرم به دستای قشنگت میاد اخه؟' },
+      { emoji: '🧿💖', title: 'اسفند دود کن برای یاسی!', text: 'همین الان باید برای یاسی اسفند دود کنیم تا چشم نخوره! این همه جذابیت و تمیزی توی یه دست اصلاً مجاز نیست.' },
+      { emoji: '💎👑', title: 'لوکس و خیره‌کننده', text: 'رنگ و شاین ناخونات به قدری لوکسه یاسی قشنگم که باید توی گالری طلا و جواهر نگهداری بشه نه روی دست!' },
+      { emoji: '🌸🕊️', title: 'سلیقه بی‌نهایت ظریف یاسی', text: 'دقیقاً همون رنگ و فرمی که باید می‌شد! سلیقه‌ت یاسی جون همیشه بیست بوده ولی این بار صد از صد شدی.' }
+    ];
+    let compIdx = 0;
+    function nextCompliment() {
+      compIdx = (compIdx + 1) % compliments.length;
+      playTing();
+      const card = document.getElementById('compliment-card');
+      card.style.opacity = '0';
+      card.style.transform = 'scale(0.96)';
+      setTimeout(() => {
+        document.getElementById('compliment-emoji').innerText = compliments[compIdx].emoji;
+        document.getElementById('compliment-title').innerText = compliments[compIdx].title;
+        document.getElementById('compliment-text').innerText = '«' + compliments[compIdx].text + '»';
+        card.style.opacity = '1';
+        card.style.transform = 'scale(1)';
+      }, 150);
+    }
+
+    // Nail ASMR Tapper
+    let tapCount = 0;
+    function tapNail(e) {
+      tapCount++;
+      document.getElementById('tap-count').innerText = tapCount.toLocaleString('fa-IR');
+      playClick();
+
+      // Visual Ripple inside container
+      const surface = document.getElementById('tap-surface');
+      const rect = surface.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const ripple = document.createElement('div');
+      ripple.style.position = 'absolute';
+      ripple.style.left = x + 'px';
+      ripple.style.top = y + 'px';
+      ripple.style.width = '10px';
+      ripple.style.height = '10px';
+      ripple.style.borderRadius = '50%';
+      ripple.style.border = '2px solid #f43f5e';
+      ripple.style.transform = 'translate(-50%, -50%)';
+      ripple.style.pointerEvents = 'none';
+      ripple.style.transition = 'all 0.6s ease-out';
+      surface.appendChild(ripple);
+
+      setTimeout(() => {
+        ripple.style.width = '160px';
+        ripple.style.height = '160px';
+        ripple.style.opacity = '0';
+      }, 20);
+      setTimeout(() => ripple.remove(), 600);
+    }
+  </script>
+</body>
+</html>

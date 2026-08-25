@@ -240,29 +240,54 @@ export default function App() {
         </section>
 
         {/* SECTION 1: EXCITEMENT METER */}
-        <section>
+        <motion.section
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
+        >
           <ExcitementMeter />
-        </section>
+        </motion.section>
 
         {/* SECTION 2: NAIL TAPPER ASMR */}
-        <section>
+        <motion.section
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
+        >
           <NailTapperASMR />
-        </section>
+        </motion.section>
 
         {/* SECTION 3: COMPLIMENT GENERATOR */}
-        <section>
+        <motion.section
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
+        >
           <ComplimentGenerator />
-        </section>
+        </motion.section>
 
         {/* SECTION 4: POLAROID PHOTO SHOWCASE */}
-        <section>
+        <motion.section
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
+        >
           <PhotoPolaroid />
-        </section>
+        </motion.section>
 
         {/* SECTION 5: PERSONAL NOTE CARD */}
-        <section>
+        <motion.section
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
+        >
           <PersonalNoteCard />
-        </section>
+        </motion.section>
 
         {/* FOOTER - VIBRANT THEME */}
         <footer className="text-center pt-8 pb-12 border-t-2 border-pink-200/80">
