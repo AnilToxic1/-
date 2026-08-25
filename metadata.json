@@ -1,0 +1,8 @@
+{
+  "name": "Nail Day Celebration",
+  "description": "An interactive Persian celebration card for someone who just got fresh nails done, packed with compliments, sparkle effects, photo frames, and excitement meters.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
